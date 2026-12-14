@@ -1,0 +1,464 @@
+@import "tailwindcss";
+
+@theme {
+  /* light purple-white palette */
+  --color-ink: #f4f1fb;
+  --color-head: #ffffff;
+  --color-navbg: #ffffff;
+  --color-panel: #ffffff;
+  --color-card: #ffffff;
+  --color-cardhover: #f6f2fe;
+  --color-field: #f7f5fd;
+  --color-linedark: var(--line);
+  --color-line: var(--line);
+  --color-linelight: var(--line-light);
+
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent-2);
+
+  /* text */
+  --color-faint: var(--text-faint);
+  --color-dim: var(--text-dim);
+  --color-ink-strong: var(--text-strong);
+  --color-gold: #b45309;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+
+  --shadow-glow: 0 0 20px var(--accent-shadow);
+}
+
+/* =========================================================
+   GLASSMORPHIC + CLAYMORPHIC DESIGN SYSTEM
+   ========================================================= */
+/* =========================================================
+   GLASSMORPHIC + CLAYMORPHIC DESIGN SYSTEM (purple / white)
+   ========================================================= */
+:root {
+  /* seeded by themes.ts at runtime; these are the Amethyst defaults */
+  --bg-image: url("/images/bg-abstract.jpg");
+  --bg-base: #f4f1fb;
+  --wash:
+    radial-gradient(60rem 40rem at 8% -10%, rgba(168,85,247,0.22), transparent 60%),
+    radial-gradient(52rem 36rem at 96% 6%, rgba(139,92,246,0.20), transparent 62%),
+    linear-gradient(135deg, rgba(255,255,255,0.58) 0%, rgba(243,235,255,0.42) 50%, rgba(255,255,255,0.58) 100%);
+  --accent: #7c3aed;
+  --accent-2: #a855f7;
+  --accent-deep: #6d28d9;
+  --accent-shadow: rgba(124,58,237,0.38);
+  --text-strong: #2a1b4d;
+  --text-dim: #5b4b85;
+  --text-faint: #7b6ba3;
+  --line: rgba(124,58,237,0.14);
+  --line-light: rgba(124,58,237,0.24);
+  --glass-tint-a: rgba(255,255,255,0.86);
+  --glass-tint-b: rgba(255,255,255,0.68);
+  --glass-tint-c: rgba(247,241,255,0.62);
+  --glass-border: rgba(255,255,255,0.90);
+  --clay-face-a: #ffffff;
+  --clay-face-b: #f1eafe;
+  --clay-face-hover: #ebe0ff;
+  --clay-drop: rgba(91,45,165,0.16);
+  --clay-light: rgba(255,255,255,0.95);
+  --inset-bg: rgba(246,242,255,0.85);
+  --canvas-wash: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.42) 0%, rgba(237,228,255,0.30) 100%);
+  --checker: #e4d9f7;
+  --scroll: rgba(124,58,237,0.28);
+
+  --glass-blur: 20px;
+  --clay-radius: 14px;
+
+  --clay-shadow:
+    5px 5px 12px var(--clay-drop),
+    -4px -4px 11px var(--clay-light),
+    inset 1px 1px 2px var(--clay-light),
+    inset -2px -2px 5px var(--clay-drop);
+
+  --clay-shadow-hover:
+    7px 7px 16px var(--clay-drop),
+    -5px -5px 13px var(--clay-light),
+    inset 1px 1px 3px var(--clay-light),
+    inset -2px -2px 6px var(--clay-drop);
+
+  --clay-shadow-active:
+    inset 4px 4px 9px var(--clay-drop),
+    inset -3px -3px 8px var(--clay-light);
+
+  --clay-accent-shadow:
+    6px 6px 16px var(--accent-shadow),
+    -3px -3px 10px var(--clay-light),
+    inset 2px 2px 5px rgba(255,255,255,0.4),
+    inset -3px -3px 7px rgba(0,0,0,0.22);
+}
+
+/* full-bleed abstract glass artwork behind the whole app */
+#root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* wash that keeps the artwork readable under the UI */
+#root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--wash);
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.28);
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ---------- Glass surfaces ---------- */
+.glass {
+  background: linear-gradient(
+    160deg,
+    var(--glass-tint-a) 0%,
+    var(--glass-tint-b) 45%,
+    var(--glass-tint-c) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  border-color: var(--glass-border) !important;
+  box-shadow:
+    0 8px 26px var(--clay-drop),
+    inset 0 1px 0 var(--clay-light);
+}
+
+/* glossy top sheen */
+.glass-sheen {
+  position: relative;
+}
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 1),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    170deg,
+    var(--glass-tint-a) 0%,
+    var(--glass-tint-b) 50%,
+    var(--glass-tint-c) 100%
+  );
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border-color: var(--glass-border) !important;
+  box-shadow: 0 8px 30px var(--clay-drop);
+}
+
+/* ---------- Claymorphic buttons ---------- */
+.clay {
+  background: linear-gradient(145deg, var(--clay-face-a) 0%, var(--clay-face-b) 100%);
+  border-radius: var(--clay-radius);
+  box-shadow: var(--clay-shadow);
+  border: 1px solid var(--glass-border);
+  transition: box-shadow 0.22s ease, transform 0.16s ease, background 0.2s ease;
+}
+.clay:hover:not(:disabled) {
+  background: linear-gradient(145deg, var(--clay-face-a) 0%, var(--clay-face-hover) 100%);
+  box-shadow: var(--clay-shadow-hover);
+  transform: translateY(-1px);
+}
+.clay:active:not(:disabled) {
+  box-shadow: var(--clay-shadow-active);
+  transform: translateY(0.5px);
+}
+
+/* accent clay — primary actions & active states */
+.btn-accent,
+.clay-accent {
+  background: linear-gradient(145deg, var(--accent-2) 0%, var(--accent) 55%, var(--accent-deep) 100%);
+  border-radius: var(--clay-radius);
+  box-shadow: var(--clay-accent-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  transition: box-shadow 0.22s ease, transform 0.16s ease, filter 0.2s ease;
+}
+.btn-accent:hover:not(:disabled),
+.clay-accent:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow:
+    8px 8px 20px var(--accent-shadow),
+    -4px -4px 12px rgba(255, 255, 255, 0.6),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.5),
+    inset -3px -3px 8px rgba(76, 29, 149, 0.42);
+}
+.btn-accent:active:not(:disabled),
+.clay-accent:active:not(:disabled) {
+  transform: translateY(0.5px);
+  box-shadow:
+    inset 4px 4px 10px rgba(67, 26, 132, 0.5),
+    inset -2px -2px 7px rgba(216, 180, 254, 0.4);
+}
+
+/* soft clay for chips / icon buttons */
+.clay-sm {
+  border-radius: 10px;
+  box-shadow:
+    3px 3px 8px var(--clay-drop),
+    -3px -3px 8px var(--clay-light),
+    inset 1px 1px 2px var(--clay-light),
+    inset -1px -1px 3px var(--clay-drop);
+}
+.clay-sm:hover:not(:disabled) {
+  box-shadow:
+    4px 4px 11px var(--clay-drop),
+    -3px -3px 9px var(--clay-light),
+    inset 1px 1px 3px var(--clay-light),
+    inset -2px -2px 4px var(--clay-drop);
+}
+.clay-sm:active:not(:disabled) {
+  box-shadow:
+    inset 3px 3px 6px var(--clay-drop),
+    inset -2px -2px 5px var(--clay-light);
+}
+
+/* dark themes: strengthen glass edges + sheen so surfaces stay legible */
+:root[data-mode="dark"] .glass,
+:root[data-mode="dark"] .glass-panel,
+:root[data-mode="dark"] .surface {
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+:root[data-mode="dark"] .glass-sheen::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+:root[data-mode="dark"] .clay {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* floating surface for canvas chips / badges — follows the theme */
+.surface {
+  background: var(--glass-tint-a);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-color: var(--glass-border) !important;
+}
+
+/* inset well — inputs, list containers */
+.clay-inset {
+  background: var(--inset-bg);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 3px 3px 7px var(--clay-drop),
+    inset -2px -2px 6px var(--clay-light);
+}
+
+/* ---------- Range sliders ---------- */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: var(--inset-bg);
+  box-shadow:
+    inset 2px 2px 4px var(--clay-drop),
+    inset -1px -1px 3px var(--clay-light);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff 0%, #e6d9ff 100%);
+  border: none;
+  box-shadow:
+    2px 2px 6px rgba(91, 45, 165, 0.32),
+    -1px -1px 3px rgba(255, 255, 255, 0.9),
+    inset 1px 1px 2px rgba(255, 255, 255, 1),
+    inset -1px -1px 2px rgba(168, 130, 230, 0.5);
+  cursor: grab;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+input[type="range"].slider::-webkit-slider-thumb:hover {
+  transform: scale(1.28);
+}
+input[type="range"].slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.14);
+  box-shadow: 0 1px 5px rgba(91,45,165,0.35), 0 0 0 5px rgba(168, 85, 247, 0.22);
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff,#e6d9ff);
+  border: none;
+  box-shadow: 0 2px 5px rgba(91,45,165,0.3);
+  cursor: grab;
+  transition: transform 0.16s ease;
+}
+input[type="range"].slider::-moz-range-thumb:hover {
+  transform: scale(1.28);
+}
+input[type="range"].slider::-moz-range-track {
+  background: transparent;
+}
+
+/* hide number spinners */
+input.nospin::-webkit-outer-spin-button,
+input.nospin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input.nospin {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ---------- Entrance choreography ---------- */
+.enter {
+  animation-duration: 0.85s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes kf-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kf-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kf-left {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kf-right {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kf-zoom {
+  from { opacity: 0; transform: scale(0.965); }
+  to { opacity: 1; transform: none; }
+}
+.e-down { animation-name: kf-down; }
+.e-up { animation-name: kf-up; }
+.e-left { animation-name: kf-left; }
+.e-right { animation-name: kf-right; }
+.e-zoom { animation-name: kf-zoom; }
+
+/* ---------- Canvas image swap ---------- */
+@keyframes kf-img {
+  from { opacity: 0; transform: scale(0.982); }
+  to { opacity: 1; transform: none; }
+}
+.img-swap {
+  animation: kf-img 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Toast ---------- */
+@keyframes kf-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.94); }
+  100% { opacity: 1; transform: none; }
+}
+.toast-pop {
+  animation: kf-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- AI processing scanline ---------- */
+@keyframes kf-scan {
+  0% { top: -12%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 106%; opacity: 0; }
+}
+.scanline {
+  animation: kf-scan 1.35s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes kf-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(100deg, rgba(124,58,237,0.06) 30%, rgba(124,58,237,0.18) 50%, rgba(124,58,237,0.06) 70%);
+  background-size: 200% 100%;
+  animation: kf-shimmer 1.6s linear infinite;
+}
+
+/* ---------- Soft pulse ring on active thumb ---------- */
+@keyframes kf-ring {
+  0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.5); }
+  100% { box-shadow: 0 0 0 12px rgba(168, 85, 247, 0); }
+}
+.pulse-ring {
+  animation: kf-ring 0.7s ease-out both;
+}
+
+/* transparency checkerboard behind the paint canvas */
+.checker {
+  background-image:
+    linear-gradient(45deg, #1b2540 25%, transparent 25%),
+    linear-gradient(-45deg, #1b2540 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1b2540 75%),
+    linear-gradient(-45deg, transparent 75%, #1b2540 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  background-color: #ffffff;
+}
+
+/* ---------- responsive density ---------- */
+/* below ~1180px the tools rail collapses to icons only */
+@media (max-width: 1180px) {
+  .tools-rail { width: 108px !important; }
+  .tools-rail .tool-label { display: none; }
+  .tools-rail .tool-card { height: 40px !important; }
+}
+/* below ~980px hide the secondary tools rail entirely; nav still switches tools */
+@media (max-width: 980px) {
+  .tools-rail { display: none !important; }
+}
+/* very short viewports: shrink the filmstrip */
+@media (max-height: 720px) {
+  .filmstrip { height: 56px !important; }
+  .filmstrip img { border-radius: 4px; }
+}
+
+/* grid overlay lines */
+.grid-lines > div {
+  position: absolute;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+}

@@ -1,0 +1,145 @@
+/* =========================================================
+   PixStudio landing — built on the same design system as
+   the studio (glass + clay, theme variables, entrances).
+   ========================================================= */
+
+/* smooth anchor scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* gradient headline text — follows the active theme */
+.grad-text {
+  background: linear-gradient(
+    100deg,
+    var(--accent-deep) 0%,
+    var(--accent) 38%,
+    var(--accent-2) 72%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* soft floating colour orbs behind the hero — theme tinted */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+}
+:root[data-mode="dark"] .orb {
+  opacity: 0.38;
+}
+
+/* respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .float-slow,
+  .float-slower,
+  .sweep::after {
+    animation: none !important;
+  }
+  .enter {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+@keyframes kf-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+.float-slow {
+  animation: kf-float 7s ease-in-out infinite;
+}
+.float-slower {
+  animation: kf-float 10.5s ease-in-out infinite;
+}
+
+/* infinite marquee for the trust strip */
+@keyframes kf-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kf-marquee 36s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* gentle hover lift for cards */
+.lift {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+/* photo zoom on hover (gallery / showcase) */
+.zoom-img img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zoom-img:hover img {
+  transform: scale(1.055);
+}
+
+/* slow sheen sweep across the CTA banner */
+@keyframes kf-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+.sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  animation: kf-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* section shell */
+.section-pad {
+  padding-top: clamp(56px, 9vw, 108px);
+  padding-bottom: clamp(56px, 9vw, 108px);
+}
+
+/* big serif display sizes */
+.display {
+  font-size: clamp(2.6rem, 6.2vw, 4.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
